@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Operação Presente Especial 💛</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Fredoka:wght@400;500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <style>
 /* ===== Tokens ===== */
 :root{--gold:#E8A317;--sun:#FFD25E;--cream:#FFF6E0;--rose:#FFD9E0;--rose2:#FF8FA8;--brown:#5A3A14;}
@@ -174,16 +174,270 @@ html{scroll-padding-top:110px}
 .sig canvas{width:100%;height:120px;border:2px dashed var(--gold);border-radius:14px;background:#FFFDF6;touch-action:none;cursor:crosshair;display:block}
 .sig .lbl{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin-top:.3rem}
 .sig .lbl button{border:0;background:none;color:var(--rose2);font-weight:600}
+
+/* ===== NOVO 2: Abertura (presente) ===== */
+#abertura{position:fixed;inset:0;z-index:1900;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem;background:radial-gradient(circle at 80% 15%,var(--rose),transparent 45%),radial-gradient(circle at 10% 90%,var(--sun),transparent 50%),var(--cream);transition:opacity .8s,visibility .8s}
+#abertura.fora{opacity:0;visibility:hidden}
+body.travado{overflow:hidden}
+.ab-top{font-family:'Baloo 2';font-weight:800;font-size:clamp(1.6rem,6vw,2.6rem);color:var(--gold);margin-bottom:3rem;text-shadow:2px 2px 0 #fff}
+.ab-hint{margin-top:1.6rem;font-weight:600;font-size:1.15rem;animation:pulse 1.6s infinite}
+.gift{position:relative;width:240px;height:215px;cursor:pointer;animation:wobble 2.2s infinite;outline:none;-webkit-tap-highlight-color:transparent}
+@keyframes wobble{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-6deg)}80%{transform:rotate(6deg)}90%{transform:rotate(-3deg)}}
+.gift .box{position:absolute;bottom:0;left:15px;width:210px;height:165px;background:#2D8A4E;border-radius:6px 6px 14px 14px;box-shadow:inset -22px 0 0 #0000001a,0 18px 30px #0000002a}
+.gift .lid{position:absolute;bottom:160px;left:0;width:240px;height:48px;background:#36A05B;border-radius:10px;box-shadow:0 6px 0 #1f6b3b;z-index:2;transition:transform .9s cubic-bezier(.3,-.3,.5,1.3),opacity .9s}
+.gift .box::before,.gift .lid::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:34px;transform:translateX(-50%);background:#D62839}
+.bow{position:absolute;left:50%;top:-40px;width:0;height:0}
+.bow i{position:absolute;top:0;width:66px;height:46px;box-sizing:border-box;border:11px solid #D62839;border-radius:50%}
+.bow i:nth-child(1){right:-4px;transform:rotate(20deg)}
+.bow i:nth-child(2){left:-4px;transform:rotate(-20deg)}
+.bow b{position:absolute;left:-14px;top:24px;width:28px;height:24px;background:#B51F2E;border-radius:8px}
+.gift.aberto{animation:none}
+.gift.aberto .lid{transform:translate(60px,-220px) rotate(40deg);opacity:0}
+.gift.aberto .box{animation:sumir .6s .45s forwards}
+@keyframes sumir{to{transform:scale(.2);opacity:0}}
+.ab-msg{display:none}
+.ab-msg.show{display:block;animation:pop .7s}
+.ab-msg h1{font-size:clamp(2.8rem,11vw,6rem);line-height:1;color:#B3122E;text-shadow:3px 3px 0 #fff,6px 6px 0 var(--sun)}
+/* ===== NOVO 2: Depoimentos ===== */
+.rev{background:#fff;border-radius:24px;padding:1.4rem;height:100%;box-shadow:0 10px 30px #e8a31726;transition:.25s}
+.rev:hover{transform:translateY(-6px)}
+.rev .topo{display:flex;gap:.9rem;align-items:center;margin-bottom:.8rem}
+.rev img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid var(--sun);flex:none}
+.rev h4{margin:0;font-size:1.35rem}
+.rev .stars{color:#F5B301;font-size:1.2rem;letter-spacing:2px;line-height:1}
+.rev .stars .apagada{color:#e6dcc4}
+.rev p{font-size:1.1rem;margin:0}
+.rev .ver{font-size:.85rem;opacity:.6;margin-top:.8rem}
+.nota-media{text-align:center;margin-top:2rem;font-family:'Baloo 2';font-weight:800;font-size:clamp(1.2rem,4vw,1.7rem)}
+/* ===== NOVO 2: Fotos de pequena ===== */
+.pola{background:#fff;padding:12px 12px 14px;border-radius:6px;box-shadow:0 12px 30px #5a3a1426;transform:rotate(var(--r));transition:.25s;cursor:pointer;max-width:280px;margin:auto}
+.pola:hover{transform:rotate(0) scale(1.04)}
+.pola .ft{aspect-ratio:1;background:var(--rose);border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;padding:0}
+.pola .ft img{width:100%;height:100%;object-fit:cover;display:block}
+.pola .ft span{display:none;padding:1rem;opacity:.75}
+.pola .leg{font-family:'Dancing Script',cursive;font-size:1.55rem;text-align:center;margin-top:.5rem;line-height:1.1}
+/* ===== NOVO 2: Tabela de rotina ===== */
+.rotina{background:#fff;border-radius:24px;box-shadow:0 10px 30px #e8a31726;overflow:hidden}
+.rotina table{margin:0;min-width:700px}
+.rotina th{--bs-table-bg:var(--gold);white-space:nowrap;vertical-align:middle;color:#fff;font-family:'Baloo 2';font-weight:700;text-align:center;border:0;padding:.7rem .4rem}
+.rotina td{vertical-align:middle;text-align:center;border-color:#f6e7c1;padding:.55rem .35rem;color:var(--brown)}
+.rotina td.qd{white-space:nowrap;font-weight:600;font-size:.95rem}
+.rotina td.tar{text-align:left;font-weight:600}
+.rotina td.dia{cursor:pointer;font-size:1.15rem;user-select:none;transition:.15s}
+.rotina td.dia:hover{--bs-table-bg:#FFF8E1}
+.rotina td.dia.feito{--bs-table-bg:#FFF3CC}
+.rotina td.vazio{opacity:.25;cursor:default}
+.rotina .quem{font-weight:700;color:#B3122E;white-space:nowrap}
+.rot-total{text-align:center;font-family:'Baloo 2';font-weight:800;font-size:clamp(1.2rem,4vw,1.6rem);margin-top:1.5rem}
+/* ===== NOVO 2: Monte seu Golden ===== */
+.monte{display:flex;flex-wrap:wrap;gap:2rem;justify-content:center;align-items:center}
+.dog-stage{width:min(370px,88vw);background:#fff;border-radius:30px;box-shadow:0 10px 30px #e8a31733;padding:1rem;cursor:pointer}
+.dog-stage svg{width:100%;height:auto;display:block;overflow:visible}
+#tail{transform-box:fill-box;transform-origin:0% 100%;animation:wag 1.4s ease-in-out infinite}
+@keyframes wag{50%{transform:rotate(-18deg)}}
+#dog{transform-box:fill-box;transform-origin:center bottom}
+.dog-stage.feliz #tail{animation-duration:.16s}
+.dog-stage.feliz #dog{animation:hop .35s 4}
+@keyframes hop{50%{transform:translateY(-10px)}}
+#bark{opacity:0;transition:opacity .2s}
+.dog-stage.feliz #bark{opacity:1}
+.opcoes{max-width:430px;width:100%}
+.opcoes h4{font-size:1.25rem;margin:1rem 0 .5rem}
+.chip{border:3px solid transparent;background:#fff;border-radius:50px;padding:.4rem .95rem;margin:0 .35rem .45rem 0;font-weight:600;box-shadow:0 4px 12px #e8a31722;transition:.15s;color:var(--brown)}
+.chip:hover{transform:translateY(-2px)}
+.chip.on{border-color:var(--gold);background:#FFF3CC}
+.chip .dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:.35rem;border:2px solid #fff;box-shadow:0 0 0 1px #0002}
+#monteMsg{font-family:'Baloo 2';font-weight:800;font-size:clamp(1.15rem,4vw,1.5rem);min-height:2.2rem}
+/* ===== NOVO 2: Plantão de TV ===== */
+.tv{max-width:780px;margin:auto;background:#3a2a1a;border-radius:34px;padding:22px 22px 56px;box-shadow:0 20px 50px #5a3a1455;position:relative}
+.tv::after{content:'';position:absolute;bottom:19px;right:36px;width:18px;height:18px;border-radius:50%;background:#6b5238;box-shadow:-34px 0 0 #6b5238}
+.tv .led{position:absolute;bottom:24px;left:36px;width:10px;height:10px;border-radius:50%;background:#555}
+.tv.on .led{background:#3f3;box-shadow:0 0 8px #3f3}
+.tela{position:relative;aspect-ratio:16/9;background:#111;border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;user-select:none}
+.tela .off{font-size:clamp(1rem,3.5vw,1.4rem);opacity:.75;font-weight:600;animation:pulse 1.6s infinite}
+.tela .chiado{position:absolute;inset:0;display:none;background:repeating-linear-gradient(0deg,#ffffff33 0 2px,#0000 2px 4px),repeating-linear-gradient(90deg,#0003 0 3px,#fff1 3px 5px),#888;animation:chiado .08s steps(2) infinite}
+@keyframes chiado{50%{background-position:0 3px,2px 0;filter:brightness(1.5)}}
+.tv.liga .chiado{display:block}
+.noticia{position:absolute;inset:0;display:none;flex-direction:column;background:linear-gradient(160deg,#0b2a5b,#1a4fa0)}
+.tv.on .noticia{display:flex}
+.n-topo{display:flex;justify-content:space-between;align-items:center;padding:.6rem .9rem}
+.plantao{background:#D62839;font-family:'Baloo 2';font-weight:800;padding:.1rem .7rem;border-radius:6px;animation:blink 1s infinite;font-size:clamp(.75rem,2.6vw,1.1rem)}
+.aovivo{font-size:clamp(.7rem,2.2vw,.95rem);font-weight:600}
+.aovivo::before{content:'●';color:#ff4d4d;margin-right:.3rem}
+.n-meio{flex:1;display:flex;align-items:center;justify-content:center;gap:1rem;padding:0 1.2rem 0 .8rem;text-align:center;min-height:0}
+.reporter{width:clamp(70px,24%,170px);flex:none;align-self:flex-end;height:auto}
+#boca{transform-box:fill-box;transform-origin:center}
+.tv.on #boca{animation:falar .22s infinite alternate}
+@keyframes falar{to{transform:scaleY(2.4)}}
+#manchete{flex:1}
+#manchete{font-family:'Baloo 2';font-weight:800;font-size:clamp(1rem,4.2vw,2.1rem);line-height:1.15;animation:pop .5s;text-shadow:0 2px 8px #0006}
+.faixa{background:#FFD25E;color:#5A3A14;font-weight:700;white-space:nowrap;overflow:hidden;display:flex}
+.faixa .rotulo{background:#D62839;color:#fff;padding:.35rem .7rem;flex:none;z-index:1;font-size:clamp(.7rem,2.4vw,1rem)}
+.faixa .corre{display:inline-block;padding:.35rem 0;animation:corre 60s linear infinite;font-size:clamp(.7rem,2.4vw,1rem)}
+@keyframes corre{to{transform:translateX(-50%)}}
+/* ===== NOVO 2: Raspadinha ===== */
+.raspa{position:relative;width:min(340px,86vw);aspect-ratio:4/5;margin:auto;border-radius:26px;overflow:hidden;box-shadow:0 0 0 8px #fff,0 20px 50px #e8a31766}
+.raspa img{width:100%;height:100%;object-fit:cover;display:block}
+.raspa canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .8s}
+.raspa canvas.limpo{opacity:0;pointer-events:none}
+.raspa-msg{opacity:0;transform:scale(.7);transition:.5s}
+.raspa-msg.show{opacity:1;transform:none}
+.raspa-msg h3{color:#B3122E;font-size:clamp(1.6rem,6vw,2.6rem)}
+/* ===== NOVO 2: Melhores pais ===== */
+#melhores{background:linear-gradient(160deg,var(--rose),var(--cream))!important;overflow:hidden}
+.carta-pais{max-width:780px;margin:auto;background:#fff;border-radius:30px;padding:2.2rem 1.8rem;text-align:center;box-shadow:0 14px 40px #ff8fa840}
+.carta-pais .grande{font-family:'Baloo 2';font-weight:800;font-size:clamp(1.4rem,5vw,2.1rem);color:#B3122E;line-height:1.25}
+.motivo{background:var(--cream);border-radius:22px;padding:1.2rem;height:100%;transition:.25s}
+.motivo:hover{transform:scale(1.05) rotate(-1.5deg)}
+.motivo .e{font-size:2.6rem;display:block}
+.motivo h4{margin:.3rem 0 0;font-size:1.3rem}
+.bate{display:inline-block;animation:bate 1.1s infinite}
+@keyframes bate{15%,45%{transform:scale(1.2)}30%{transform:scale(1)}}
+/* ===== NOVO 2: Roleta ===== */
+.roda-wrap{position:relative;width:min(400px,86vw);margin:28px auto 0}
+.roda-wrap canvas{width:100%;height:auto;display:block;border-radius:50%;box-shadow:0 0 0 10px #fff,0 0 0 16px var(--gold),0 20px 50px #e8a31766;transition:transform 5s cubic-bezier(.12,.75,.12,1)}
+.ponteiro{position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-top:42px solid #B3122E;z-index:2;filter:drop-shadow(0 3px 3px #0005)}
+.roda-centro{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:27%;aspect-ratio:1;border-radius:50%;border:5px solid #fff;background:#B3122E;color:#fff;font-family:'Baloo 2';font-weight:800;font-size:clamp(.95rem,4vw,1.3rem);box-shadow:0 6px 0 #7c0c20,0 0 0 3px var(--gold);z-index:2;line-height:1.05;padding:0}
+.roda-centro:active{transform:translate(-50%,-46%);box-shadow:0 2px 0 #7c0c20}
+#rodaMsg{font-family:'Baloo 2';font-size:clamp(1.3rem,5vw,1.9rem);font-weight:800;min-height:2.6rem;margin-top:2rem}
+/* ===== NOVO 2: Abaixo-assinado ===== */
+.abaixo{max-width:740px;margin:auto;border-radius:8px;padding:2.4rem 2rem 4.5rem 4.2rem;box-shadow:0 14px 40px #5a3a1426;background:repeating-linear-gradient(#FFFDF6 0 38px,#f0dca8 38px 39px);position:relative}
+.abaixo::before{content:'';position:absolute;top:0;bottom:0;left:48px;width:2px;background:#ff8fa877}
+.abaixo h3{text-align:center;color:#B3122E;letter-spacing:1px}
+.ass-linha{display:flex;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:2px dashed #e8a31766;opacity:0;transform:translateX(-20px);transition:.6s}
+.ass-linha.in{opacity:1;transform:none}
+.ass-linha .n{width:1.6rem;font-weight:700;opacity:.55;flex:none}
+.ass-linha .firma{flex:1;font-family:'Dancing Script',cursive;font-size:2.1rem;color:#1d3f8a;line-height:1}
+.ass-linha .firma small{font-size:1.4rem;margin-left:.4rem}
+.ass-linha .quem{font-size:.95rem;opacity:.75;text-align:right}
+.carimbo{position:absolute;right:22px;bottom:16px;transform:rotate(-12deg) scale(1.6);border:4px solid #D62839;color:#D62839;font-family:'Baloo 2';font-weight:800;padding:.15rem .8rem;border-radius:10px;opacity:0;transition:.45s}
+.carimbo.in{opacity:.85;transform:rotate(-12deg) scale(1)}
+
+/* ===== NOVO 3: Golden virtual (Tamagotchi) ===== */
+.tama{width:min(330px,88vw);margin:auto;background:linear-gradient(160deg,#FFC2D1,#FF8FA8);border-radius:50% 50% 46% 46%/40% 40% 60% 60%;padding:58px 34px 42px;box-shadow:inset -10px -14px 0 #0000001a,0 20px 40px #ff8fa855;position:relative}
+.tama::before{content:'GOLDEN-GOTCHI 🐾';position:absolute;top:24px;left:0;right:0;font-family:'Baloo 2';font-weight:800;font-size:.85rem;color:#fff;letter-spacing:2px}
+.tama-tela{background:#DFF3D6;border:6px solid #5A3A14;border-radius:22px;padding:.7rem;box-shadow:inset 0 4px 10px #0002}
+.tama-bars{display:flex;gap:.45rem}
+.tb{flex:1;display:flex;align-items:center;gap:.2rem;font-size:.95rem}
+.tb-bar{flex:1;height:11px;background:#fff;border-radius:8px;overflow:hidden;border:2px solid #5A3A14}
+.tb-bar i{display:block;height:100%;width:80%;background:#4CAF50;transition:width .5s,background .5s}
+.tama-pet{position:relative;height:150px;display:flex;justify-content:center;align-items:center;cursor:pointer}
+.tama-pet svg{height:100%;width:auto;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.tama-pet.triste svg{animation-duration:3.5s}
+.tama-fx span{position:absolute;font-size:1.9rem;animation:sobe 1.2s ease-out forwards;pointer-events:none}
+@keyframes sobe{from{transform:translateY(0) scale(.6);opacity:1}to{transform:translateY(-70px) scale(1.25);opacity:0}}
+.tama-status{font-weight:700;min-height:2.6rem;font-size:1rem;line-height:1.25;color:#2d4a22}
+.tama-btns{display:flex;justify-content:center;gap:.9rem;margin-top:1.3rem}
+.tama-btns button{width:72px;height:72px;border-radius:50%;border:0;background:#fff;font-size:1.7rem;box-shadow:0 5px 0 #c4607a;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.1s}
+.tama-btns button small{font-size:.66rem;font-weight:700;margin-top:4px;color:var(--brown)}
+.tama-btns button:active{transform:translateY(4px);box-shadow:0 1px 0 #c4607a}
+/* ===== NOVO 3: Votação de nomes ===== */
+.nomes-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem;max-width:840px;margin:0 auto}
+.nome-b{position:relative;border:3px solid transparent;background:#fff;border-radius:50px;padding:.5rem 1.15rem;font-family:'Baloo 2';font-weight:700;font-size:1.2rem;color:var(--brown);box-shadow:0 5px 14px #e8a31726;transition:.15s}
+.nome-b:hover{transform:translateY(-3px) rotate(-2deg);border-color:var(--sun)}
+.nome-b .v{display:none;position:absolute;top:-10px;right:-8px;background:#B3122E;color:#fff;font-size:.8rem;min-width:1.5rem;height:1.5rem;border-radius:50px;line-height:1.5rem;padding:0 .35rem}
+.nome-b.tem{border-color:var(--gold);background:#FFF3CC}
+.nome-b.tem .v{display:block}
+.nome-b.pulo{animation:bump .3s}
+.podio{display:flex;justify-content:center;align-items:flex-end;gap:.7rem;margin:2.4rem auto .8rem}
+.pod{width:min(140px,28vw);text-align:center;animation:pop .5s}
+.pod .nm{font-family:'Baloo 2';font-weight:800;font-size:clamp(1.05rem,4.4vw,1.6rem);line-height:1.1}
+.pod .vt{font-size:.85rem;opacity:.7}
+.pod .bl{border-radius:16px 16px 0 0;color:#fff;font-size:2.2rem;display:flex;align-items:flex-start;justify-content:center;padding-top:.4rem;margin-top:.35rem;box-shadow:inset 0 -8px 0 #0001}
+.pod.p1 .bl{height:130px;background:var(--gold)}.pod.p2 .bl{height:95px;background:#b9c2ce}.pod.p3 .bl{height:68px;background:#d9822b}
+#nomeMsg{font-family:'Baloo 2';font-weight:800;font-size:clamp(1.15rem,4vw,1.5rem);text-align:center;min-height:2rem}
+/* ===== NOVO 3: Trailer ===== */
+.cinema{max-width:840px;margin:auto;position:relative;padding:0 30px}
+.cortina{position:absolute;top:-14px;bottom:-10px;width:58px;background:repeating-linear-gradient(90deg,#8a0c16 0 10px,#B3122E 10px 22px);z-index:2;border-radius:0 0 20px 20px;box-shadow:0 10px 20px #0004}
+.cortina.e{left:0}.cortina.d{right:0}
+.cine-tela{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 60px #ffd25e55}
+.cine-play{width:88px;height:88px;border-radius:50%;font-size:2.2rem;border:3px solid #fff;background:#ffffff22;color:#fff;z-index:3;transition:.2s;padding-left:6px}
+.cine-play:hover{transform:scale(1.1);background:#ffffff44}
+.cine-cena{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.2rem 3.2rem;opacity:0;transition:opacity .8s;pointer-events:none}
+.cine-cena.on{opacity:1;pointer-events:auto}
+.cine-cena p{font-family:'Baloo 2';font-weight:700;font-size:clamp(1.05rem,4.6vw,2.3rem);letter-spacing:1px;margin:0;line-height:1.2}
+.cine-titulo{font-family:'Baloo 2';font-weight:800;font-size:clamp(1.7rem,8vw,4rem);line-height:1;color:var(--sun);text-shadow:0 0 22px #E8A317,0 4px 0 #8a5a00;animation:pop 1s}
+.cine-final .estreia{font-family:'Baloo 2';font-weight:800;font-size:clamp(1.1rem,4.4vw,2rem);color:var(--sun)}
+.cine-final .crit{font-size:clamp(.72rem,2.4vw,1rem);opacity:.9;margin:.2rem 0}
+.cine-final .stars{color:#F5B301;font-size:clamp(1rem,4vw,1.6rem);letter-spacing:3px}
+.livre{display:inline-block;background:#2D8A4E;color:#fff;border-radius:6px;font-weight:800;font-size:clamp(.65rem,2vw,.85rem);padding:.05rem .5rem;margin-top:.3rem}
+.cine-de-novo{margin-top:.5rem;border:2px solid #fff;background:none;color:#fff;border-radius:50px;padding:.2rem 1rem;font-weight:600;font-size:clamp(.75rem,2.4vw,1rem)}
+/* ===== NOVO 3: Post do Instagram ===== */
+.insta{max-width:470px;margin:auto;background:#fff;border-radius:14px;box-shadow:0 14px 40px #5a3a1426;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#262626;text-align:left}
+.ig-top{display:flex;align-items:center;gap:.6rem;padding:.7rem .9rem}
+.ig-av{width:40px;height:40px;border-radius:50%;padding:2px;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);flex:none}
+.ig-av img{width:100%;height:100%;border-radius:50%;border:2px solid #fff;object-fit:cover;display:block}
+.ig-user{font-weight:700;font-size:.95rem;line-height:1.1}
+.ig-user .verif{color:#0095f6}
+.ig-loc{font-size:.78rem}
+.ig-dots{margin-left:auto;font-weight:800;letter-spacing:1px}
+.ig-img{position:relative;aspect-ratio:1;background:linear-gradient(135deg,#FFD25E,#FF8FA8 55%,#c2185b);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.3rem;user-select:none;-webkit-tap-highlight-color:transparent}
+.ig-img .emo{font-size:3rem;margin-bottom:.4rem}
+.enquete{background:#fff;border-radius:18px;padding:1rem;width:100%;max-width:330px;box-shadow:0 8px 24px #0002;text-align:center}
+.enquete h4{font-family:'Baloo 2';font-weight:800;font-size:1.3rem;color:#262626;margin-bottom:.8rem;line-height:1.15}
+.opt{position:relative;display:block;width:100%;border:2px solid #efefef;background:#fafafa;border-radius:12px;padding:.55rem .8rem;margin-bottom:.5rem;font-weight:700;text-align:left;overflow:hidden;color:#262626;font-size:.98rem}
+.opt .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#FFE08A,#FFC2D1);transition:width .9s}
+.opt span{position:relative}
+.opt .pct{position:absolute;right:.8rem;top:50%;transform:translateY(-50%);opacity:0;transition:.4s}
+.enquete.votou .pct{opacity:1}
+.opt.sel{border-color:#d62976}
+.enq-total{font-size:.8rem;color:#8e8e8e;min-height:1.1rem}
+.big-heart{position:absolute;left:50%;top:50%;font-size:6.5rem;transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none;filter:drop-shadow(0 4px 10px #0003)}
+.big-heart.show{animation:bigheart .9s}
+@keyframes bigheart{15%{transform:translate(-50%,-50%) scale(1.2);opacity:1}30%{transform:translate(-50%,-50%) scale(.95)}45%,80%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.ig-acts{display:flex;gap:1rem;padding:.6rem .9rem 0}
+.ig-acts button{border:0;background:none;padding:0;font-size:1.55rem;line-height:1;transition:transform .15s}
+.ig-acts button:active{transform:scale(.85)}
+.ig-acts .salvar{margin-left:auto}
+.ig-acts .bump{animation:bump .3s}
+.ig-body{padding:.45rem .9rem .8rem;font-size:.95rem}
+.ig-likes{font-weight:700}
+.ig-c{margin:.2rem 0;animation:pop .4s}
+.ig-c b{margin-right:.3rem}
+.ig-mais{color:#8e8e8e;margin:.25rem 0}
+.ig-time{font-size:.7rem;color:#8e8e8e;text-transform:uppercase;margin-top:.35rem;letter-spacing:.3px}
+.ig-new{display:flex;border-top:1px solid #efefef;padding:.65rem .9rem;gap:.5rem;align-items:center}
+.ig-new input{flex:1;border:0;outline:0;font-size:.95rem;min-width:0}
+.ig-new button{border:0;background:none;color:#0095f6;font-weight:700}
+/* ===== NOVO 3: Cartinha ===== */
+.carta-wrap{max-width:640px;margin:auto;position:relative;transform:rotate(-1.5deg)}
+.carta{position:relative;background:linear-gradient(115deg,#0000 0 28%,#0000000b 29%,#0000 31% 58%,#ffffff66 59%,#0000 61%),linear-gradient(205deg,#0000 0 44%,#0000000d 45%,#0000 47% 72%,#0000000a 73%,#0000 75%),linear-gradient(80deg,#0000 0 63%,#00000009 64%,#0000 66%),repeating-linear-gradient(#fffef6 0 39px,#b9d3ee 39px 40px);padding:3.6rem 1.6rem 2.4rem 4.4rem;box-shadow:0 14px 34px #5a3a1433;clip-path:polygon(0 0,calc(100% - 72px) 0,100% 72px,100% 100%,0 100%);font-family:'Dancing Script',cursive;color:#1d3f8a;font-size:clamp(1.35rem,4.4vw,1.85rem);line-height:40px}
+.carta::before{content:'';position:absolute;top:0;bottom:0;left:52px;width:2px;background:#ff8fa8aa}
+.carta p{margin:0 0 40px}
+.carta .cant{position:absolute;top:12px;left:66px;font-size:.75em;line-height:1.2;transform:rotate(-3deg);opacity:.85}
+.dobra{position:absolute;top:0;right:0;width:72px;height:72px;background:linear-gradient(to bottom left,#0000 calc(50% - .5px),#ece5cf 50%,#d9d0b4);filter:drop-shadow(-3px 4px 3px #0002);border-radius:0 0 0 6px}
+.corr{position:relative;display:inline-block}
+.corr s{text-decoration-thickness:3px;text-decoration-color:#1d3f8a}
+.corr em{position:absolute;left:50%;bottom:62%;transform:translateX(-50%) rotate(-5deg);font-style:normal;font-size:.78em;white-space:nowrap}
+.carta .assin{text-align:right;margin:0;font-size:1.15em}
+@media(max-width:575px){.carta{padding:3.4rem 1rem 2rem 3.2rem}.carta::before{left:36px}.carta .cant{left:46px}}
+@media(min-width:1400px){.navbar .nav-link{font-size:.9rem;padding:.4rem .38rem!important;white-space:nowrap}}
+@media(max-width:575px){.abaixo{padding:2rem 1rem 4.5rem 3rem}.abaixo::before{left:32px}.ass-linha .firma{font-size:1.7rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="travado">
+
+<!-- ===== NOVO 2: ABERTURA (presente para abrir) ===== -->
+<div id="abertura">
+ <p class="ab-top">Pai e Mãe, tem um presente para vocês… 🎄</p>
+ <div class="gift" id="gift" role="button" tabindex="0" aria-label="Abrir o presente">
+  <div class="lid"><div class="bow"><i></i><i></i><b></b></div></div>
+  <div class="box"></div>
+ </div>
+ <p class="ab-hint">👆 Toquem no presente para abrir!</p>
+ <div class="ab-msg" id="abMsg">
+  <h1>Feliz Natal,<br>Pai e Mãe! 🎄💛</h1>
+  <button class="btn btn-gold btn-lg mt-4" id="entrar">Entrar 🎁</button>
+ </div>
+</div>
 
 <!-- ===== NOVO: CONTAGEM REGRESSIVA ===== -->
 <div id="countdown">🎄 Faltam <span class="num" id="cd-d">00</span>d <span class="num" id="cd-h">00</span>h <span class="num" id="cd-m">00</span>m <span class="num" id="cd-s">00</span>s para o Natal! 🎅</div>
 
 <!-- ===== MENU FIXO ===== -->
-<nav class="navbar navbar-expand-lg fixed-top">
+<nav class="navbar navbar-expand-xxl fixed-top">
  <div class="container">
   <a class="navbar-brand brand fs-4" href="#hero" style="color:var(--gold)">🎀🎄 Operação Presente Especial</a>
   <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nv"><span class="navbar-toggler-icon"></span></button>
@@ -193,9 +447,12 @@ html{scroll-padding-top:110px}
    <li class="nav-item"><a class="nav-link" href="#argumentos">Argumentos</a></li>
    <li class="nav-item"><a class="nav-link" href="#maisese">Mas e se?</a></li>
    <li class="nav-item"><a class="nav-link" href="#compromisso">Compromisso</a></li>
+   <li class="nav-item"><a class="nav-link" href="#rotina">Rotina</a></li>
+   <li class="nav-item"><a class="nav-link" href="#monte">Monte</a></li>
    <li class="nav-item"><a class="nav-link" href="#quiz">Quiz</a></li>
    <li class="nav-item"><a class="nav-link" href="#nome">Nome</a></li>
    <li class="nav-item"><a class="nav-link" href="#casa">Nossa casa</a></li>
+   <li class="nav-item"><a class="nav-link" href="#roleta">Roleta</a></li>
    <li class="nav-item"><a class="nav-link" href="#final">Resposta</a></li>
    <li class="nav-item"><a class="nav-link" href="#contrato">Contrato</a></li>
   </ul></div>
@@ -287,6 +544,51 @@ html{scroll-padding-top:110px}
  </div>
 </section>
 
+
+<!-- ===== NOVO 2: DEPOIMENTOS DOS PETS ===== -->
+<section id="depoimentos">
+ <div class="container">
+  <h2 class="t fade">O que a família acha? ⭐</h2>
+  <p class="sub">Avaliações reais (de verdade, juro 🐾)</p>
+  <div class="row g-4">
+   <div class="col-md-4 fade"><div class="rev">
+    <div class="topo"><img src="img/WhatsApp Image 2026-12-11 at 19.49.55.jpeg" alt="Pipoca"><div><h4>Pipoca 🐶</h4><div class="stars">★★★★★</div></div></div>
+    <p>"Finalmente alguém para correr comigo pela casa! Já separei metade dos meus brinquedos para ela. Metade pequena, mas separei."</p>
+    <div class="ver">✔ Avaliação verificada · irmã mais velha</div></div></div>
+   <div class="col-md-4 fade"><div class="rev">
+    <div class="topo"><img src="img/WhatsApp Image 2026-12-11 at 19.49.55 (1).jpeg" alt="Marie"><div><h4>Marie 🐱</h4><div class="stars">★★★★★</div></div></div>
+    <p>"Zzz… aprovado. Só peço que ninguém me acorde da minha soneca de 18 horas. Zzz…"</p>
+    <div class="ver">✔ Avaliação verificada · escrita dormindo</div></div></div>
+   <div class="col-md-4 fade"><div class="rev">
+    <div class="topo"><img src="img/WhatsApp Image 2026-12-11 at 19.49.55 (2).jpeg" alt="Mingau"><div><h4>Mingau 😽</h4><div class="stars">★★★★<span class="apagada">★</span></div></div></div>
+    <p>"Miau! Mais um para fazer bagunça? …Tá bom, pode vir. Mas a caixa de papelão continua sendo MINHA. Tirei uma estrela porque sou exigente."</p>
+    <div class="ver">✔ Avaliação verificada · escrita miando</div></div></div>
+  </div>
+  <p class="nota-media fade">Nota da família: 4,7 ⭐ · Golden recomendado!</p>
+ </div>
+</section>
+
+<!-- ===== NOVO 2: FOTOS DE PEQUENA =====
+     Para colocar as fotos de verdade, salve na pasta img com estes nomes:
+     img/livia-pequena-1.jpg, img/livia-pequena-2.jpg e img/livia-pequena-3.jpg -->
+<section id="pequena">
+ <div class="container">
+  <h2 class="t fade">Desde pequena eu amo bichinhos 🥹</h2>
+  <p class="sub">Esse amor não é de agora, é de sempre!</p>
+  <div class="row g-5 justify-content-center">
+   <div class="col-sm-6 col-lg-4 fade"><div class="pola" style="--r:-4deg" data-foto>
+    <div class="ft"><img src="img/livia-pequena-1.jpg" alt="Livia pequena com bichinhos" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span>📷 Toque para colocar uma foto</span></div>
+    <div class="leg">Sempre juntinhos 🐾</div></div><input type="file" accept="image/*" hidden></div>
+   <div class="col-sm-6 col-lg-4 fade"><div class="pola" style="--r:3deg" data-foto>
+    <div class="ft"><img src="img/livia-pequena-2.jpg" alt="Livia pequena com bichinhos" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span>📷 Toque para colocar uma foto</span></div>
+    <div class="leg">Melhores amigos 💛</div></div><input type="file" accept="image/*" hidden></div>
+   <div class="col-sm-6 col-lg-4 fade"><div class="pola" style="--r:-2deg" data-foto>
+    <div class="ft"><img src="img/livia-pequena-3.jpg" alt="Livia pequena com bichinhos" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span>📷 Toque para colocar uma foto</span></div>
+    <div class="leg">Amor de infância 🥰</div></div><input type="file" accept="image/*" hidden></div>
+  </div>
+ </div>
+</section>
+
 <!-- ===== 4. POR QUE GOLDEN ===== -->
 <section id="porque">
  <div class="container">
@@ -361,6 +663,105 @@ html{scroll-padding-top:110px}
  </div>
 </section>
 
+
+<!-- ===== NOVO 2: TABELA DE ROTINA ===== -->
+<section id="rotina">
+ <div class="container">
+  <h2 class="t fade">Minha rotina com o Golden 📅</h2>
+  <p class="sub">Quem vai cuidar? Eu! Toquem nas patinhas para marcar como feito ✅</p>
+  <div class="rotina fade"><div class="table-responsive"><table class="table mb-0">
+   <thead><tr><th>Quando</th><th>Tarefa</th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th><th>Dom</th><th>Quem faz?</th></tr></thead>
+   <tbody id="rotBody"></tbody>
+  </table></div></div>
+  <p class="text-center d-md-none mt-2 mb-0" style="opacity:.7">👉 Arraste a tabela para o lado</p>
+  <p class="rot-total fade" id="rotTotal"></p>
+ </div>
+</section>
+
+<!-- ===== NOVO 2: MONTE SEU GOLDEN ===== -->
+<section id="monte">
+ <div class="container">
+  <h2 class="t fade">Monte seu Golden 🎨</h2>
+  <p class="sub">Escolham a coleira, o brinquedo, a caminha e o enfeite de Natal!</p>
+  <div class="monte">
+   <div class="dog-stage" id="dogStage" title="Fazer carinho">
+    <svg viewBox="0 0 300 300" aria-label="Golden para montar">
+     <g id="bed"><ellipse id="bedOut" cx="150" cy="262" rx="132" ry="30" fill="#d9ccb2"/><ellipse id="bedIn" cx="150" cy="256" rx="108" ry="19" fill="#ece2cc"/></g>
+     <g id="dog">
+      <g id="tail"><path d="M198 228 Q242 222 252 182" stroke="#D29A45" stroke-width="17" fill="none" stroke-linecap="round"/></g>
+      <ellipse cx="104" cy="246" rx="27" ry="16" fill="#D29A45"/><ellipse cx="196" cy="246" rx="27" ry="16" fill="#D29A45"/>
+      <ellipse cx="150" cy="200" rx="56" ry="60" fill="#E5AE5A"/>
+      <ellipse cx="150" cy="198" rx="30" ry="42" fill="#F3CC86"/>
+      <rect x="121" y="212" width="23" height="46" rx="11.5" fill="#E5AE5A"/><rect x="156" y="212" width="23" height="46" rx="11.5" fill="#E5AE5A"/>
+      <ellipse cx="132.5" cy="257" rx="14" ry="8" fill="#F3CC86"/><ellipse cx="167.5" cy="257" rx="14" ry="8" fill="#F3CC86"/>
+      <g id="collar" style="display:none"><rect id="collarBand" x="111" y="141" width="78" height="15" rx="7.5" fill="#D62839"/><circle cx="150" cy="163" r="8" fill="#FFD25E" stroke="#c9961a" stroke-width="2"/></g>
+      <circle cx="150" cy="104" r="48" fill="#E5AE5A"/>
+      <ellipse cx="104" cy="112" rx="17" ry="35" fill="#C98B36" transform="rotate(16 104 112)"/>
+      <ellipse cx="196" cy="112" rx="17" ry="35" fill="#C98B36" transform="rotate(-16 196 112)"/>
+      <ellipse cx="150" cy="126" rx="27" ry="20" fill="#F6D597"/>
+      <ellipse cx="124" cy="121" rx="8" ry="5" fill="#FF8FA8" opacity=".45"/><ellipse cx="176" cy="121" rx="8" ry="5" fill="#FF8FA8" opacity=".45"/>
+      <ellipse cx="150" cy="137" rx="7" ry="9" fill="#FF8FA8"/>
+      <path d="M150 121 v7 M139 128 q11 9 22 0" stroke="#3b2a1a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="150" cy="115" rx="10" ry="7.5" fill="#3b2a1a"/>
+      <circle cx="131" cy="97" r="6.5" fill="#3b2a1a"/><circle cx="169" cy="97" r="6.5" fill="#3b2a1a"/>
+      <circle cx="133" cy="95" r="2.2" fill="#fff"/><circle cx="171" cy="95" r="2.2" fill="#fff"/>
+      <g id="acc-gorro" style="display:none"><path d="M110 70 Q148 8 206 26 Q194 52 192 70 Z" fill="#D62839"/><rect x="102" y="60" width="96" height="19" rx="9.5" fill="#fff" stroke="#e6dcc4" stroke-width="2"/><circle cx="208" cy="27" r="11" fill="#fff" stroke="#e6dcc4" stroke-width="2"/></g>
+      <g id="acc-rena" style="display:none" stroke="#8B5A2B" stroke-width="7" stroke-linecap="round" fill="none"><path d="M128 64 L112 26 M116 36 L98 30 M113 30 L119 14"/><path d="M172 64 L188 26 M184 36 L202 30 M187 30 L181 14"/></g>
+      <text id="acc-laco" style="display:none" x="182" y="74" font-size="38" text-anchor="middle">🎀</text>
+     </g>
+     <text id="toy" x="250" y="276" font-size="44" text-anchor="middle"></text>
+     <g id="bark"><rect x="6" y="18" width="104" height="46" rx="16" fill="#fff" stroke="#E8A317" stroke-width="3"/><path d="M84 62 L98 78 L92 61" fill="#fff" stroke="#E8A317" stroke-width="3" stroke-linejoin="round"/><rect x="84" y="56" width="14" height="6" fill="#fff"/><text x="58" y="49" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="23" fill="#5A3A14">AU AU!</text></g>
+    </svg>
+   </div>
+   <div class="opcoes" id="opcoes"></div>
+  </div>
+  <p class="text-center mt-4 mb-2" id="monteMsg">Faltam 4 escolhas…</p>
+  <div class="text-center"><button class="btn btn-gold" id="carinho">Fazer carinho 🤗</button></div>
+ </div>
+</section>
+
+
+<!-- ===== NOVO 3: GOLDEN VIRTUAL (TAMAGOTCHI) ===== -->
+<section id="tama">
+ <div class="container text-center">
+  <h2 class="t fade">Meu Golden virtual 🐶</h2>
+  <p class="sub">Já estou treinando! Ajudem a cuidar dele: as barrinhas vão baixando com o tempo.</p>
+  <div class="tama fade">
+   <div class="tama-tela">
+    <div class="tama-bars">
+     <div class="tb" title="Comida"><span>🥣</span><div class="tb-bar"><i id="barFome"></i></div></div>
+     <div class="tb" title="Alegria"><span>🎾</span><div class="tb-bar"><i id="barAlegria"></i></div></div>
+     <div class="tb" title="Limpeza"><span>🛁</span><div class="tb-bar"><i id="barLimpo"></i></div></div>
+    </div>
+    <div class="tama-pet" id="tamaPet" title="Fazer carinho">
+     <svg viewBox="0 0 120 112" aria-label="Golden virtual">
+      <ellipse cx="27" cy="58" rx="12" ry="24" fill="#C98B36" transform="rotate(16 27 58)"/>
+      <ellipse cx="93" cy="58" rx="12" ry="24" fill="#C98B36" transform="rotate(-16 93 58)"/>
+      <circle cx="60" cy="54" r="35" fill="#E5AE5A"/>
+      <ellipse cx="60" cy="72" rx="20" ry="15" fill="#F6D597"/>
+      <ellipse id="tamaLingua" cx="60" cy="86" rx="6" ry="8" fill="#FF8FA8"/>
+      <path id="tamaBoca" d="M49 78 Q60 88 71 78" stroke="#3b2a1a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="60" cy="66" rx="8" ry="6" fill="#3b2a1a"/>
+      <circle cx="46" cy="50" r="5" fill="#3b2a1a"/><circle cx="74" cy="50" r="5" fill="#3b2a1a"/>
+      <circle cx="47.6" cy="48.4" r="1.7" fill="#fff"/><circle cx="75.6" cy="48.4" r="1.7" fill="#fff"/>
+      <ellipse cx="38" cy="64" rx="6" ry="3.5" fill="#FF8FA8" opacity=".5"/><ellipse cx="82" cy="64" rx="6" ry="3.5" fill="#FF8FA8" opacity=".5"/>
+      <path id="lagrima" d="M77 56 Q80 63 77 66 Q74 63 77 56 Z" fill="#5BB8F5" style="display:none"/>
+      <g id="sujeira" style="display:none" fill="#7a5230" opacity=".75"><circle cx="40" cy="32" r="4"/><circle cx="80" cy="36" r="3"/><circle cx="70" cy="24" r="2.5"/><circle cx="34" cy="70" r="3"/><circle cx="88" cy="70" r="2.5"/></g>
+     </svg>
+     <div class="tama-fx" id="tamaFx"></div>
+    </div>
+    <div class="tama-status" id="tamaStatus">Oi! Eu sou o Golden da Lívia! 🐾</div>
+   </div>
+   <div class="tama-btns">
+    <button type="button" data-acao="comer">🥣<small>Comida</small></button>
+    <button type="button" data-acao="brincar">🎾<small>Brincar</small></button>
+    <button type="button" data-acao="banho">🛁<small>Banho</small></button>
+   </div>
+  </div>
+  <p class="mt-4 fw-semibold fs-5" id="tamaConta">Cuidados feitos: 0</p>
+ </div>
+</section>
+
 <!-- ===== 7. QUIZ ===== -->
 <section id="quiz">
  <div class="container">
@@ -383,6 +784,11 @@ html{scroll-padding-top:110px}
  <div class="container">
   <h2 class="t fade mb-0">Já podemos estar escolhendo o nome? 🏷️</h2>
   <p class="text-center fade mt-2 mb-0" style="font-size:.95rem;opacity:.7">a ansiedade tá batendo...</p>
+  <p class="sub mt-4 mb-4">Cliquem nos nomes que vocês mais gostam (pode votar quantas vezes quiser!) 🗳️</p>
+  <div class="nomes-grid" id="nomesGrid"></div>
+  <div class="podio" id="podio"></div>
+  <p id="nomeMsg"></p>
+  <div class="text-center"><button class="btn btn-light rounded-pill fw-semibold" id="zerarVotos">Zerar votos 🔄</button></div>
  </div>
 </section>
 
@@ -407,6 +813,179 @@ html{scroll-padding-top:110px}
  </div>
 </section>
 
+
+
+<!-- ===== NOVO 3: TRAILER DE FILME ===== -->
+<section id="trailer">
+ <div class="container">
+  <h2 class="t fade">Em breve nos cinemas 🎬</h2>
+  <p class="sub">Peguem a pipoca (a de comer, não a cachorra 😂) e apertem o play!</p>
+  <div class="cinema fade">
+   <div class="cortina e"></div><div class="cortina d"></div>
+   <div class="cine-tela" id="cineTela">
+    <button class="cine-play" id="cinePlay" aria-label="Assistir trailer">▶</button>
+    <div class="cine-cena"><p>Neste Natal… 🎄</p></div>
+    <div class="cine-cena"><p>uma menina tinha um sonho… 💭</p></div>
+    <div class="cine-cena"><p>três pets esperavam ansiosos… 🐶🐱😽</p></div>
+    <div class="cine-cena"><p>e dois pais precisavam tomar<br>a decisão mais importante do ano… 😱</p></div>
+    <div class="cine-cena"><div class="cine-titulo">UM GOLDEN<br>PARA LÍVIA</div><p class="mt-2">🐶💛</p></div>
+    <div class="cine-cena cine-final">
+     <div class="estreia">ESTREIA: 25 DE DEZEMBRO</div>
+     <div class="stars">★★★★★</div>
+     <div class="crit">"Emocionante!" — Pipoca &nbsp;·&nbsp; "Zzz… perfeito" — Marie &nbsp;·&nbsp; "Miau!" — Mingau</div>
+     <span class="livre">LIVRE 🐾</span>
+     <button class="cine-de-novo" id="cineDeNovo">↺ Assistir de novo</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== NOVO 3: POST DO INSTAGRAM ===== -->
+<section id="insta">
+ <div class="container">
+  <h2 class="t fade">Viralizou! 📱</h2>
+  <p class="sub">Até a internet já votou. Curtam, votem e comentem!</p>
+  <div class="insta fade">
+   <div class="ig-top">
+    <div class="ig-av"><img src="img/WhatsApp Image 2026-12-11 at 19.51.23.jpeg" alt=""></div>
+    <div><div class="ig-user">operacao.golden <span class="verif">✔</span></div><div class="ig-loc">Limeira, SP</div></div>
+    <div class="ig-dots">•••</div>
+   </div>
+   <div class="ig-img" id="igImg">
+    <div class="emo">🐶🎄</div>
+    <div class="enquete" id="enquete">
+     <h4>Meus pais deveriam me dar um Golden?</h4>
+     <button type="button" class="opt" data-p="54"><i class="fill"></i><span>💛 Sim, com certeza!</span><span class="pct">54%</span></button>
+     <button type="button" class="opt" data-p="31"><i class="fill"></i><span>🐶 Claro que sim!</span><span class="pct">31%</span></button>
+     <button type="button" class="opt" data-p="15"><i class="fill"></i><span>😂 Já deviam ter dado!</span><span class="pct">15%</span></button>
+     <div class="enq-total" id="enqTotal">Toque para votar</div>
+    </div>
+    <div class="big-heart" id="bigHeart">❤️</div>
+   </div>
+   <div class="ig-acts">
+    <button type="button" id="igLike" aria-label="Curtir">🤍</button>
+    <button type="button" id="igComent" aria-label="Comentar">💬</button>
+    <button type="button" id="igShare" aria-label="Compartilhar">📤</button>
+    <button type="button" class="salvar" id="igSalvar" aria-label="Salvar">🏷️</button>
+   </div>
+   <div class="ig-body">
+    <div class="ig-likes"><span id="igCount">1.000</span> curtidas</div>
+    <div class="ig-c"><b>operacao.golden</b>Gente, me ajudem! 🙏 Vocês acham que meus pais deveriam me dar um Golden de Natal? Votem na enquete! 🐶🎄 <span style="color:#00376b">#OperaçãoGolden #NatalComGolden</span></div>
+    <div class="ig-mais">Ver todos os <span id="igNumCom">12.483</span> comentários</div>
+    <div id="igComents">
+     <div class="ig-c"><b>papai.noel.oficial <span style="color:#0095f6">✔</span></b>Sim! Já está na minha lista 🎅🎁</div>
+     <div class="ig-c"><b>pipoca.dog</b>Acho que sim!!! 🐶</div>
+     <div class="ig-c"><b>marie.dorminhoca</b>zzz… sim 😴</div>
+     <div class="ig-c"><b>mingau.miau</b>miau (tradução: SIM) 😽</div>
+     <div class="ig-c"><b>golden.lovers</b>Ela merece demais! 😍</div>
+    </div>
+    <div class="ig-time">há 2 horas</div>
+   </div>
+   <div class="ig-new"><span>🙂</span><input id="igInput" placeholder="Adicione um comentário…" maxlength="120"><button type="button" id="igPublicar">Publicar</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== NOVO 2: PLANTÃO DE TV ===== -->
+<section id="plantao">
+ <div class="container">
+  <h2 class="t fade">Interrompemos a programação… 📺</h2>
+  <p class="sub">Notícia urgente chegando!</p>
+  <div class="tv fade" id="tv">
+   <div class="tela" id="tela" role="button" tabindex="0" aria-label="Ligar a TV">
+    <span class="off">📺 Toque para ligar a TV</span>
+    <div class="chiado"></div>
+    <div class="noticia">
+     <div class="n-topo"><span class="plantao">🔴 PLANTÃO URGENTE</span><span class="aovivo">AO VIVO</span></div>
+     <div class="n-meio"><svg class="reporter" viewBox="0 0 120 140" aria-label="Cachorro repórter">
+       <path d="M18 140 Q20 98 60 96 Q100 98 102 140 Z" fill="#2B4C8C"/>
+       <path d="M47 97 L60 124 L73 97 Z" fill="#fff"/><path d="M57 101 L63 101 L66 121 L60 128 L54 121 Z" fill="#D62839"/>
+       <ellipse cx="31" cy="64" rx="11" ry="22" fill="#C98B36" transform="rotate(16 31 64)"/>
+       <ellipse cx="89" cy="64" rx="11" ry="22" fill="#C98B36" transform="rotate(-16 89 64)"/>
+       <circle cx="60" cy="58" r="31" fill="#E5AE5A"/>
+       <ellipse cx="60" cy="74" rx="18" ry="13" fill="#F6D597"/>
+       <ellipse id="boca" cx="60" cy="81" rx="6" ry="3.5" fill="#7a2a2a"/>
+       <ellipse cx="60" cy="68" rx="7" ry="5" fill="#3b2a1a"/>
+       <circle cx="48" cy="54" r="4.5" fill="#3b2a1a"/><circle cx="72" cy="54" r="4.5" fill="#3b2a1a"/>
+       <circle cx="49.5" cy="52.5" r="1.5" fill="#fff"/><circle cx="73.5" cy="52.5" r="1.5" fill="#fff"/>
+       <rect x="96" y="94" width="8" height="34" rx="3" fill="#333"/>
+       <rect x="91" y="96" width="18" height="13" rx="2" fill="#D62839"/><text x="100" y="106" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" font-family="sans-serif">TV</text>
+       <circle cx="100" cy="86" r="10" fill="#555"/><circle cx="100" cy="86" r="10" fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="2 2"/>
+       <circle cx="100" cy="120" r="8.5" fill="#E5AE5A"/>
+      </svg><div id="manchete"></div></div>
+     <div class="faixa"><span class="rotulo">ÚLTIMAS</span><span class="corre" id="corre"></span></div>
+    </div>
+   </div>
+   <span class="led"></span>
+  </div>
+  <p class="text-center mt-3" style="opacity:.7">Toquem na tela para a próxima notícia</p>
+ </div>
+</section>
+
+<!-- ===== NOVO 2: RASPADINHA ===== -->
+<section id="raspadinha">
+ <div class="container text-center">
+  <h2 class="t fade">Raspadinha premiada 🎟️</h2>
+  <p class="sub">Raspem com o dedo (ou o mouse) para descobrir o prêmio!</p>
+  <div class="raspa">
+   <img src="img/WhatsApp Image 2026-12-11 at 19.51.47.jpeg" alt="Filhote de Golden">
+   <canvas id="raspaCv"></canvas>
+  </div>
+  <div class="raspa-msg mt-4" id="raspaMsg"><h3>Vocês ganharam… ele! 🐶💛</h3></div>
+  <button class="btn btn-light rounded-pill fw-semibold mt-2" id="raspaDeNovo">Raspar de novo 🔄</button>
+ </div>
+</section>
+
+
+<!-- ===== NOVO 3: CARTINHA ===== -->
+<section id="cartinha">
+ <div class="container">
+  <h2 class="t fade">Uma cartinha especial 💌</h2>
+  <p class="sub">Escrita com todo o meu coração</p>
+  <div class="carta-wrap fade">
+   <div class="carta">
+    <span class="cant">cartinha pro Papai <span class="corr"><s>Noel</s><em>do Céu</em></span></span>
+    <p>Querido Papai <span class="corr"><s>Noel</s><em>do Céu</em></span>,</p>
+    <p>Esse ano eu gostaria de pedir um Golden, para passar muitos anos e muitos momentos comigo. Convença o coração dos meus pais a me deixarem ganhar ele de Natal esse ano.</p>
+    <p class="assin">Assinado, Lívia 💛</p>
+   </div>
+   <div class="dobra"></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== NOVO 2: MELHORES PAIS ===== -->
+<section id="melhores">
+ <div class="container">
+  <h2 class="t fade">Por que vocês são os melhores pais <span class="bate">💛</span></h2>
+  <p class="sub">Antes da resposta final, preciso dizer uma coisa…</p>
+  <div class="carta-pais fade">
+   <p class="grande mb-4">Os melhores pais que existem, amo muito vocês! Obrigada por tudo que vocês fazem e fizeram por mim! 🥹</p>
+   <div class="row g-3">
+    <div class="col-md-4"><div class="motivo"><span class="e">📸</span><h4>Por cada momento</h4></div></div>
+    <div class="col-md-4"><div class="motivo"><span class="e">✈️</span><h4>Por cada viagem</h4></div></div>
+    <div class="col-md-4"><div class="motivo"><span class="e">🌟</span><h4>Por cada oportunidade</h4></div></div>
+   </div>
+   <p class="fs-4 fw-semibold mt-4 mb-0">Com amor, Livia 💛</p>
+  </div>
+ </div>
+</section>
+
+<!-- ===== NOVO 2: ROLETA ===== -->
+<section id="roleta">
+ <div class="container text-center">
+  <h2 class="t fade">Estão em dúvida da resposta final? 🤔</h2>
+  <p class="sub">Deixem a roleta responder se vocês dariam ou não um Golden para mim…</p>
+  <div class="roda-wrap">
+   <div class="ponteiro"></div>
+   <canvas id="roda" width="640" height="640"></canvas>
+   <button class="roda-centro" id="girar">GIRAR<br>🎡</button>
+  </div>
+  <p id="rodaMsg"></p>
+ </div>
+</section>
+
 <!-- ===== 11. FINAL ===== -->
 <section id="final">
  <div class="container text-center" style="max-width:820px">
@@ -418,6 +997,24 @@ html{scroll-padding-top:110px}
    <button class="btn btn-gold btn-lg" data-ans="3" style="background:#d9822b;box-shadow:0 6px 0 #9f5a14">COM TODA CERTEZA!</button>
   </div>
   <div id="answer" class="mt-4"></div>
+ </div>
+</section>
+
+
+<!-- ===== NOVO 2: ABAIXO-ASSINADO ===== -->
+<section id="abaixo">
+ <div class="container">
+  <h2 class="t fade">Abaixo-assinado oficial 📜</h2>
+  <p class="sub">A casa inteira já votou!</p>
+  <div class="abaixo" id="abaixoBox">
+   <h3>ABAIXO-ASSINADO</h3>
+   <p class="fs-5 mt-3">Nós, abaixo-assinados, moradores desta casa, pedimos oficialmente a chegada de um Golden Retriever para a família. Prometemos receber o novo membro com muito amor, brincadeiras e (no caso dos gatos) paciência. 🐾</p>
+   <div class="ass-linha"><span class="n">1.</span><span class="firma">Livia</span><span class="quem">futura dona<br>responsável 💛</span></div>
+   <div class="ass-linha"><span class="n">2.</span><span class="firma">🐾<small>Pipoca</small></span><span class="quem">irmã mais velha 🐶</span></div>
+   <div class="ass-linha"><span class="n">3.</span><span class="firma">🐾<small>Marie</small></span><span class="quem">assinou dormindo 😴</span></div>
+   <div class="ass-linha"><span class="n">4.</span><span class="firma">🐾<small>Mingau</small></span><span class="quem">assinou miando 😽</span></div>
+   <span class="carimbo" id="carimbo">100% A FAVOR ✔</span>
+  </div>
  </div>
 </section>
 
@@ -481,9 +1078,19 @@ const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 
 /* ===== Som (Web Audio, sem arquivos) ===== */
 let soundOn=true, ac;
+/* Liga o áudio do jeito certo (inclusive no iPhone, mesmo com o botão do silencioso) */
+function audio(){
+  if(!ac){
+    try{if(navigator.audioSession) navigator.audioSession.type='playback'}catch(e){}
+    ac=new (window.AudioContext||window.webkitAudioContext)();
+    try{const b=ac.createBuffer(1,1,22050),s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(0)}catch(e){}
+  }
+  if(ac.state!=='running') ac.resume();
+  return ac;
+}
 function beep(notes=[660],dur=.12){
   if(!soundOn) return;
-  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  try{audio();
   notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;
    g.gain.setValueAtTime(.15,ac.currentTime+i*dur);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*dur+dur);
    o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*dur);o.stop(ac.currentTime+i*dur+dur)})}catch(e){}
@@ -612,12 +1219,15 @@ function tocarMusica(){
   const total=melodia.reduce((s,[,b])=>s+b,0)*BEAT;
   proxima=setTimeout(tocarMusica,(total+1)*1000); // repete
 }
-$('#music').onclick=()=>{
-  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){return}
-  tocando=!tocando;$('#music').classList.toggle('on',tocando);$('#music').textContent=tocando?'🎶':'🎵';
-  if(tocando){mestre=ac.createGain();mestre.gain.value=.9;mestre.connect(ac.destination);tocarMusica()}
+function musica(ligar){
+  try{audio()}catch(e){return}
+  if(ligar===tocando) return;
+  tocando=ligar;$('#music').classList.toggle('on',tocando);$('#music').textContent=tocando?'🎶':'🎵';
+  if(tocando){mestre=ac.createGain();mestre.gain.value=.9;mestre.connect(ac.destination);
+    ac.resume().then(tocarMusica,tocarMusica)} // só começa depois que o som foi liberado
   else{clearTimeout(proxima);mestre.gain.setTargetAtTime(0,ac.currentTime,.05);const m=mestre;setTimeout(()=>m.disconnect(),400)}
-};
+}
+$('#music').onclick=()=>musica(!tocando);
 
 /* ===== NOVO: Baixar certificado como imagem ===== */
 $('#baixar').onclick=async()=>{
@@ -648,7 +1258,7 @@ $('#baixar').onclick=async()=>{
 /* ===== NOVO: Papai Noel voando (a cada 30 s) ===== */
 function sininhos(){
   if(!soundOn) return;
-  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')return;
+  try{if(!ac||ac.state!=='running')return;
    for(let i=0;i<10;i++){const t=ac.currentTime+i*.07+Math.random()*.03,o=ac.createOscillator(),g=ac.createGain();
     o.type='sine';o.frequency.value=2200+Math.random()*1200;g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);
     o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.13)}}catch(e){}
@@ -836,6 +1446,288 @@ $('#baixarContrato').onclick=async()=>{
   const a=document.createElement('a');a.download='Contrato de Responsabilidade.png';a.href=c.toDataURL('image/png');a.click();
   rain(['✍️','💛'],25);
 };
+
+/* ===================================================== */
+/* ===== NOVO 2 ===== */
+/* ===================================================== */
+
+/* ===== Latido (feito pelo próprio site, sem arquivo) ===== */
+function latir(vezes=2){
+  if(!soundOn) return;
+  try{audio();
+   for(let i=0;i<vezes;i++){const t=ac.currentTime+.05+i*.3;
+    const o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();
+    o.type='sawtooth';o.frequency.setValueAtTime(560,t);o.frequency.exponentialRampToValueAtTime(230,t+.17);
+    f.type='lowpass';f.frequency.value=1500;f.Q.value=5;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+.2);
+    o.connect(f).connect(g).connect(ac.destination);o.start(t);o.stop(t+.22);
+    const n=ac.createBuffer(1,ac.sampleRate*.12,ac.sampleRate),d=n.getChannelData(0);for(let j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*(1-j/d.length);
+    const ns=ac.createBufferSource(),bp=ac.createBiquadFilter(),ng=ac.createGain();ns.buffer=n;bp.type='bandpass';bp.frequency.value=900;ng.gain.value=.25;
+    ns.connect(bp).connect(ng).connect(ac.destination);ns.start(t)}
+  }catch(e){}
+}
+
+/* ===== Abertura: presente para abrir ===== */
+function abrirPresente(){
+  const g=$('#gift');if(g.classList.contains('aberto')) return;
+  g.classList.add('aberto');$('.ab-hint').style.visibility='hidden';
+  musica(true);beep([523,659,784,1046],.1);
+  setTimeout(()=>{g.style.display='none';$('.ab-top').style.display='none';$('.ab-hint').style.display='none';
+    $('#abMsg').classList.add('show');rain(['🎄','⭐','❄️','💛','🎁'],60)},1000);
+  setTimeout(fecharAbertura,5200);
+}
+function fecharAbertura(){
+  const a=$('#abertura');if(!a||a.classList.contains('fora')) return;
+  a.classList.add('fora');document.body.classList.remove('travado');setTimeout(()=>a.remove(),900);
+}
+$('#gift').onclick=abrirPresente;
+$('#gift').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrirPresente()}};
+$('#entrar').onclick=fecharAbertura;
+
+/* ===== Fotos de pequena (escolher do aparelho) ===== */
+$$('[data-foto]').forEach(box=>{
+  const inp=box.nextElementSibling;box.onclick=()=>inp.click();
+  inp.onchange=()=>{const f=inp.files[0];if(!f)return;const r=new FileReader();
+   r.onload=()=>{const img=box.querySelector('img');img.src=r.result;img.style.display='block';img.nextElementSibling.style.display='none'};r.readAsDataURL(f)};
+});
+
+/* ===== Tabela de rotina ===== */
+const rotina=[
+ ['🌅 Manhã','🥣 Comida e água fresquinha',[1,1,1,1,1,1,1]],
+ ['☀️ Depois da escola','🎾 Brincar muito',[1,1,1,1,1,1,1]],
+ ['🌇 Fim de tarde','🦮 Passeio',[1,1,1,1,1,1,1]],
+ ['🌙 Noite','🥣 Comida e água',[1,1,1,1,1,1,1]],
+ ['🌙 Noite','🧹 Limpar xixi e cocô',[1,1,1,1,1,1,1]],
+ ['🌙 Noite','🪮 Escovar o pelo',[1,1,1,1,1,1,1]],
+ ['🛁 Fim de semana','🛁 Banho (a cada 15 dias)',[0,0,0,0,0,1,0]]];
+$('#rotBody').innerHTML=rotina.map(r=>`<tr><td class="qd">${r[0]}</td><td class="tar">${r[1]}</td>${r[2].map(v=>v?'<td class="dia">🐾</td>':'<td class="vazio">–</td>').join('')}<td class="quem">Livia 🙋‍♀️</td></tr>`).join('');
+const totalTarefas=rotina.reduce((s,r)=>s+r[2].reduce((a,b)=>a+b,0),0);
+function atualizaRotina(){const f=$$('#rotBody td.feito').length;
+  $('#rotTotal').innerHTML=f===totalTarefas?'🎉 Semana completa! Eu dou conta de tudo! 💪':`${totalTarefas} tarefas por semana. Quem faz todas? <span style="color:#B3122E">EU!</span> 💪`;}
+$$('#rotBody td.dia').forEach(td=>td.onclick=()=>{td.classList.toggle('feito');td.textContent=td.classList.contains('feito')?'✅':'🐾';
+  beep(td.classList.contains('feito')?[784,1046]:[440]);atualizaRotina();if($$('#rotBody td.feito').length===totalTarefas)rain(['✅','🐾','💛'],40)});
+atualizaRotina();
+
+/* ===== Monte seu Golden ===== */
+const OPC={
+ coleira:[['Vermelha','#D62839'],['Azul','#3a86ff'],['Rosa','#FF8FA8'],['Verde','#2D8A4E']],
+ brinquedo:[['🎾 Bolinha','🎾'],['🦴 Ossinho','🦴'],['🧸 Pelúcia','🧸'],['🥏 Frisbee','🥏']],
+ caminha:[['Vermelha',['#D62839','#F26D7B']],['Rosa',['#FF8FA8','#FFD9E0']],['Azul',['#5B9BE6','#CFE5FB']],['Dourada',['#E8A317','#FFD25E']]],
+ natal:[['🎅 Gorro','gorro'],['🦌 Chifre de rena','rena'],['🎀 Laço','laco']]};
+const TIT={coleira:'🦮 Coleira',brinquedo:'🧸 Brinquedo',caminha:'🛏️ Caminha',natal:'🎄 Enfeite de Natal'};
+const escolhas={coleira:null,brinquedo:null,caminha:null,natal:null};
+let montado=false;
+$('#opcoes').innerHTML=Object.keys(OPC).map(k=>`<h4>${TIT[k]}</h4><div>${OPC[k].map((o,i)=>`<button type="button" class="chip" data-k="${k}" data-i="${i}">${k==='coleira'?`<span class="dot" style="background:${o[1]}"></span>`:k==='caminha'?`<span class="dot" style="background:${o[1][0]}"></span>`:''}${o[0]}</button>`).join('')}</div>`).join('');
+function aplicar(k,v){
+  if(k==='coleira'){$('#collar').style.display='';$('#collarBand').setAttribute('fill',v)}
+  if(k==='brinquedo'){$('#toy').textContent=v}
+  if(k==='caminha'){$('#bedOut').setAttribute('fill',v[0]);$('#bedIn').setAttribute('fill',v[1])}
+  if(k==='natal'){['gorro','rena','laco'].forEach(a=>$('#acc-'+a).style.display=a===v?'':'none')}
+}
+function festa(){
+  const s=$('#dogStage');s.classList.remove('feliz');void s.offsetWidth;s.classList.add('feliz');
+  latir(2);rain(['🐾','💛','🦴'],30);
+  $('#monteMsg').textContent=montado?'Ele amou! Olha ele abanando o rabo! 🐶💛':'Au au! Ainda faltam umas escolhas… 🐶';
+  clearTimeout(festa.t);festa.t=setTimeout(()=>s.classList.remove('feliz'),2200);
+}
+$$('#opcoes .chip').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.k,v=OPC[k][+b.dataset.i][1];
+  $$(`#opcoes .chip[data-k="${k}"]`).forEach(x=>x.classList.toggle('on',x===b));
+  escolhas[k]=v;aplicar(k,v);beep([660,880]);
+  const faltam=Object.values(escolhas).filter(x=>x===null).length;
+  if(faltam===0){if(!montado){montado=true;setTimeout(festa,300)}}
+  else $('#monteMsg').textContent=faltam===1?'Falta só 1 escolha…':'Faltam '+faltam+' escolhas…';
+});
+$('#dogStage').onclick=festa;$('#carinho').onclick=festa;
+
+/* ===== Plantão de TV ===== */
+const manchetes=[
+ 'URGENTE: Livia promete cuidar sozinha de um Golden e família analisa o pedido',
+ 'Pesquisa confirma: casa com Golden tem 200% mais abraços por dia',
+ 'Pipoca, Marie e Mingau assinam abaixo-assinado a favor da nova irmã',
+ 'Papai Noel confirma: pedido da Livia está na lista dos aprovados 🎅',
+ 'Cofrinho da Livia bate recorde de moedinhas para a ração',
+ 'Especialistas afirmam: Golden é o presente de Natal mais fofo de 2026',
+ 'Família de Limeira pode ser eleita a mais feliz do Brasil neste Natal'];
+const metade='<span>'+manchetes.map(m=>'🔴 '+m).join('&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;')+'&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;</span>';
+$('#corre').innerHTML=metade+metade;
+let tvLigada=false,tvI=0,tvT;
+function mostrarManchete(i){tvI=(i+manchetes.length)%manchetes.length;const m=$('#manchete');m.textContent=manchetes[tvI];m.style.animation='none';void m.offsetWidth;m.style.animation=''}
+function tvClique(){
+  if(tvLigada){mostrarManchete(tvI+1);beep([880]);clearInterval(tvT);tvT=setInterval(()=>mostrarManchete(tvI+1),5000);return}
+  const tv=$('#tv');if(tv.classList.contains('liga'))return;tv.classList.add('liga');$('#tela .off').style.display='none';beep([180,140],.18);
+  setTimeout(()=>{tv.classList.remove('liga');tv.classList.add('on');tvLigada=true;mostrarManchete(0);beep([784,659,784,988],.13);
+    tvT=setInterval(()=>mostrarManchete(tvI+1),5000)},800);
+}
+$('#tela').onclick=tvClique;$('#tela').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tvClique()}};
+
+/* ===== Raspadinha ===== */
+const rc=$('#raspaCv'),rcx=rc.getContext('2d',{willReadFrequently:true});let raspado=false,raspando=false,contaR=0;
+function cobrir(){
+  const r=rc.getBoundingClientRect(),d=devicePixelRatio||1;
+  rc.width=Math.round((r.width||340)*d);rc.height=Math.round((r.height||425)*d);const W=rc.width,H=rc.height;
+  rcx.globalCompositeOperation='source-over';
+  const g=rcx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#E8A317');g.addColorStop(.5,'#FFE08A');g.addColorStop(1,'#E8A317');
+  rcx.fillStyle=g;rcx.fillRect(0,0,W,H);
+  rcx.fillStyle='#ffffffaa';for(let i=0;i<45;i++){rcx.font=`${W*(.03+Math.random()*.04)}px sans-serif`;rcx.fillText('✦',Math.random()*W,Math.random()*H)}
+  rcx.textAlign='center';rcx.textBaseline='middle';rcx.fillStyle='#5A3A14';
+  rcx.font=`800 ${W*.12}px 'Baloo 2', sans-serif`;rcx.fillText('RASPE AQUI',W/2,H/2-W*.08);
+  rcx.font=`${W*.13}px sans-serif`;rcx.fillText('🪙🎁🪙',W/2,H/2+W*.11);
+  rc.classList.remove('limpo');raspado=false;$('#raspaMsg').classList.remove('show');
+}
+function raspar(e){
+  const r=rc.getBoundingClientRect(),x=(e.clientX-r.left)*rc.width/r.width,y=(e.clientY-r.top)*rc.height/r.height;
+  rcx.globalCompositeOperation='destination-out';rcx.beginPath();rcx.arc(x,y,rc.width*.075,0,7);rcx.fill();
+  if(++contaR%10===0) checar();
+}
+function checar(){
+  if(raspado) return;const d=rcx.getImageData(0,0,rc.width,rc.height).data;let v=0,t=0;
+  for(let i=3;i<d.length;i+=160){t++;if(d[i]===0)v++}
+  if(v/t>.5){raspado=true;rc.classList.add('limpo');$('#raspaMsg').classList.add('show');latir(2);beep([523,659,784,1046],.1);rain(['🐶','💛','🐾','🎉'],50)}
+}
+rc.addEventListener('pointerdown',e=>{raspando=true;rc.setPointerCapture(e.pointerId);raspar(e)});
+rc.addEventListener('pointermove',e=>{if(raspando)raspar(e)});
+['pointerup','pointercancel'].forEach(ev=>rc.addEventListener(ev,()=>{raspando=false;checar()}));
+$('#raspaDeNovo').onclick=()=>{cobrir();beep([660])};
+cobrir();if(document.fonts)document.fonts.ready.then(()=>{if(!raspado)cobrir()});
+
+/* ===== Roleta (todas as respostas são SIM 😇) ===== */
+const RESP=['Dá SIM! 💛','Claro que sim, filha!','Com certeza!','SIM, SIM, SIM!','Vamos buscar já!','É claro que sim!','Golden aprovado! 🐶','Óbvio que sim!'];
+const COR=['#E8A317','#FF8FA8','#2D8A4E','#D62839','#FFD25E','#5B9BE6','#F28C28','#B3122E'];
+const rcv=$('#roda'),rx=rcv.getContext('2d');
+function desenharRoda(){
+  const S=rcv.width,R=S/2,n=RESP.length,a=2*Math.PI/n;rx.clearRect(0,0,S,S);
+  RESP.forEach((t,i)=>{const a0=-Math.PI/2+i*a;
+   rx.beginPath();rx.moveTo(R,R);rx.arc(R,R,R,a0,a0+a);rx.closePath();rx.fillStyle=COR[i];rx.fill();
+   rx.strokeStyle='#fff';rx.lineWidth=5;rx.stroke();
+   rx.save();rx.translate(R,R);rx.rotate(a0+a/2);rx.textAlign='right';rx.textBaseline='middle';
+   rx.fillStyle=COR[i]==='#FFD25E'?'#5A3A14':'#fff';
+   let fs=32;do{rx.font=`800 ${fs}px 'Baloo 2', sans-serif`;fs--}while(rx.measureText(t).width>R-112&&fs>14);
+   rx.fillText(t,R-22,0);rx.restore()});
+}
+desenharRoda();if(document.fonts)document.fonts.ready.then(desenharRoda);
+let rot=0,girando=false;
+$('#girar').onclick=()=>{
+  if(girando) return;girando=true;try{audio()}catch(e){}
+  const n=RESP.length,seg=360/n,k=Math.floor(Math.random()*n);
+  const alvo=((360-(k+.5)*seg+(Math.random()-.5)*seg*.6)%360+360)%360;
+  rot=rot-(rot%360)+360*6+alvo;rcv.style.transform=`rotate(${rot}deg)`;
+  $('#rodaMsg').textContent='Girando… 🤞';beep([523,659]);
+  for(let i=0;i<26;i++) setTimeout(()=>beep([1200],.03),5000*Math.pow(i/26,2.2));
+  setTimeout(()=>{girando=false;$('#rodaMsg').textContent='A roleta respondeu: '+RESP[k]+' 🐾';
+    latir(2);beep([523,659,784,1046],.1);rain(['🐾','💛','🐶','🎉'],60)},5150);
+};
+
+/* ===== Abaixo-assinado: assinaturas aparecem uma por uma ===== */
+new IntersectionObserver((es,ob)=>es.forEach(e=>{if(!e.isIntersecting)return;ob.disconnect();
+  const ls=$$('.ass-linha');ls.forEach((l,i)=>setTimeout(()=>{l.classList.add('in');beep([600+i*100])},400+i*650));
+  setTimeout(()=>{$('#carimbo').classList.add('in');beep([300,200],.15);rain(['🐾','✔️'],20)},400+ls.length*650+300);
+}),{threshold:.35}).observe($('#abaixoBox'));
+
+/* ===================================================== */
+/* ===== NOVO 3 ===== */
+/* ===================================================== */
+
+/* ===== Golden virtual (Tamagotchi) ===== */
+const tama={fome:80,alegria:80,limpo:80};let tamaVis=false,tamaCuidados=0,tamaFalaAte=0;
+const BOCA={feliz:'M49 78 Q60 88 71 78',ok:'M51 80 L69 80',triste:'M49 84 Q60 75 71 84'};
+function tamaFala(t,ms=2200){$('#tamaStatus').textContent=t;tamaFalaAte=Date.now()+ms}
+function tamaRender(){
+  [['fome','#barFome'],['alegria','#barAlegria'],['limpo','#barLimpo']].forEach(([k,id])=>{
+    const v=tama[k],b=$(id);b.style.width=v+'%';b.style.background=v>=60?'#4CAF50':v>=30?'#FFB300':'#E53935'});
+  const min=Math.min(tama.fome,tama.alegria,tama.limpo),humor=min>=60?'feliz':min>=30?'ok':'triste';
+  $('#tamaBoca').setAttribute('d',BOCA[humor]);$('#tamaLingua').style.display=humor==='feliz'?'':'none';
+  $('#lagrima').style.display=humor==='triste'?'':'none';$('#sujeira').style.display=tama.limpo<40?'':'none';
+  $('#tamaPet').classList.toggle('triste',humor==='triste');
+  if(Date.now()<tamaFalaAte) return;
+  $('#tamaStatus').textContent=tama.fome<30?'Tô com fome… 🥺':tama.limpo<30?'Tô sujinho! Preciso de banho 🛁':tama.alegria<30?'Quero brincar! 🎾':humor==='feliz'?'Estou muito feliz! 💛':'Tô bem… mas cuida de mim! 🐾';
+}
+function tamaFx(lista){
+  const box=$('#tamaFx');lista.forEach((e,i)=>{const s=document.createElement('span');s.textContent=e;
+    s.style.left=(30+Math.random()*40)+'%';s.style.top=(35+Math.random()*30)+'%';s.style.animationDelay=(i*.12)+'s';
+    box.appendChild(s);setTimeout(()=>s.remove(),1600)});
+}
+const ACOES={
+  comer:()=>{tama.fome+=30;tamaFx(['🍖','🥣','😋']);beep([523,659]);tamaFala('Nham nham! Que delícia! 😋')},
+  brincar:()=>{tama.alegria+=30;tama.fome-=5;tama.limpo-=6;tamaFx(['🎾','💛','🎾']);latir(1);tamaFala('Uhuuu! Joga de novo! 🎾')},
+  banho:()=>{tama.limpo+=40;tama.alegria-=3;tamaFx(['🫧','🫧','🛁','🫧']);beep([880,1046,1318],.08);tamaFala('Cheirosinho! ✨')}};
+$$('.tama-btns button').forEach(b=>b.onclick=()=>{
+  ACOES[b.dataset.acao]();Object.keys(tama).forEach(k=>tama[k]=Math.max(0,Math.min(100,tama[k])));
+  tamaCuidados++;$('#tamaConta').textContent='Cuidados feitos: '+tamaCuidados+' 💪';tamaRender();
+  if(Math.min(tama.fome,tama.alegria,tama.limpo)>=90){tamaFala('Golden super feliz! Viu como eu sei cuidar? 🥰',3000);rain(['💛','🐾'],25)}
+});
+$('#tamaPet').onclick=()=>{tama.alegria=Math.min(100,tama.alegria+5);tamaFx(['💛']);beep([988]);tamaRender()};
+new IntersectionObserver(es=>es.forEach(e=>tamaVis=e.isIntersecting),{threshold:.3}).observe($('#tama'));
+setInterval(()=>{if(!tamaVis||document.hidden) return;
+  tama.fome=Math.max(0,tama.fome-1.6);tama.alegria=Math.max(0,tama.alegria-1.3);tama.limpo=Math.max(0,tama.limpo-.9);tamaRender()},1000);
+tamaRender();
+
+/* ===== Votação de nomes ===== */
+const NOMES=['Kiara','Melina','Amora','Amélia','Zara','Nala','Pérola','Mabel','Claire','Stella','Rosie','Ruby','Jolie','Betina','Serena'];
+let votos={};try{votos=JSON.parse(localStorage.getItem('votosGolden'))||{}}catch(e){}
+function salvarVotos(){try{localStorage.setItem('votosGolden',JSON.stringify(votos))}catch(e){}}
+$('#nomesGrid').innerHTML=NOMES.map(n=>`<button type="button" class="nome-b" data-n="${n}">${n}<span class="v"></span></button>`).join('');
+function renderVotos(){
+  $$('.nome-b').forEach(b=>{const v=votos[b.dataset.n]||0;b.classList.toggle('tem',v>0);b.querySelector('.v').textContent=v});
+  const rank=NOMES.filter(n=>votos[n]).sort((a,b)=>votos[b]-votos[a]);
+  if(!rank.length){$('#podio').innerHTML='';$('#nomeMsg').textContent='Ainda sem votos… qual vai ser o primeiro? 🐾';return}
+  const pos=[[rank[1],'p2','🥈'],[rank[0],'p1','🥇'],[rank[2],'p3','🥉']].filter(x=>x[0]);
+  $('#podio').innerHTML=pos.map(([n,c,m])=>`<div class="pod ${c}"><div class="nm">${n}</div><div class="vt">${votos[n]} voto${votos[n]>1?'s':''}</div><div class="bl">${m}</div></div>`).join('');
+  const empate=rank.length>1&&votos[rank[0]]===votos[rank[1]];
+  $('#nomeMsg').innerHTML=empate?'Empate! Desempatem aí 👀':`Por enquanto, a favorita é <span style="color:#B3122E">${rank[0]}</span>! 🐶💛`;
+}
+$$('.nome-b').forEach(b=>b.onclick=()=>{const n=b.dataset.n;votos[n]=(votos[n]||0)+1;salvarVotos();
+  b.classList.remove('pulo');void b.offsetWidth;b.classList.add('pulo');beep([660+Math.min(votos[n],10)*40]);renderVotos()});
+$('#zerarVotos').onclick=()=>{votos={};salvarVotos();renderVotos();beep([440])};
+renderVotos();
+
+/* ===== Trailer ===== */
+const cenas=[...$$('#cineTela .cine-cena')];let cineT=[];
+function boom(grave=true){if(!soundOn)return;try{audio();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+  o.type='sine';o.frequency.setValueAtTime(grave?110:220,t);o.frequency.exponentialRampToValueAtTime(grave?40:80,t+1.2);
+  g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+1.4);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.5)}catch(e){}}
+function passarTrailer(){
+  cineT.forEach(clearTimeout);cineT=[];$('#cinePlay').style.display='none';cenas.forEach(c=>c.classList.remove('on'));
+  const tempos=[0,2600,5200,7800,11200,15200];
+  cenas.forEach((c,i)=>cineT.push(setTimeout(()=>{cenas.forEach(x=>x.classList.remove('on'));c.classList.add('on');
+    if(i<4) boom(); else if(i===4){beep([392,523,659,784,1046],.18);rain(['⭐','✨','🎬'],30)} else beep([784,988],.12)},tempos[i])));
+}
+$('#cinePlay').onclick=passarTrailer;$('#cineDeNovo').onclick=passarTrailer;
+
+/* ===== Post do Instagram ===== */
+let igCurtidas=1000,igCurtiu=false,igSubiu=false;
+const fmt=n=>n.toLocaleString('pt-BR');
+function igMostra(){$('#igCount').textContent=fmt(igCurtidas+(igCurtiu?1:0))}
+function curtir(forcar){
+  if(forcar&&igCurtiu) return;igCurtiu=forcar?true:!igCurtiu;const l=$('#igLike');l.textContent=igCurtiu?'❤️':'🤍';
+  l.classList.remove('bump');void l.offsetWidth;l.classList.add('bump');igMostra();if(igCurtiu)beep([880,1175],.08);
+}
+$('#igLike').onclick=()=>curtir(false);
+function coracaoGrande(){const h=$('#bigHeart');h.classList.remove('show');void h.offsetWidth;h.classList.add('show');curtir(true)}
+let ultimoToque=0;
+$('#igImg').addEventListener('pointerup',e=>{if(e.target.closest('.opt'))return;const t=Date.now();if(t-ultimoToque<350){coracaoGrande();ultimoToque=0}else ultimoToque=t});
+// curtidas subindo: 1.000 → 10.000 → 1 milhão
+new IntersectionObserver((es,ob)=>es.forEach(e=>{if(!e.isIntersecting||igSubiu)return;igSubiu=true;ob.disconnect();
+  const etapas=[1000,10000,100000,1000000],ini=performance.now(),dur=5000;
+  (function passo(agora){const k=Math.min(1,(agora-ini)/dur),pos=k*(etapas.length-1),i=Math.min(Math.floor(pos),etapas.length-2),f=pos-i;
+    igCurtidas=Math.round(etapas[i]*Math.pow(etapas[i+1]/etapas[i],f));if(k>=1)igCurtidas=1000000;igMostra();
+    if(k<1)requestAnimationFrame(passo);else{beep([523,659,784,1046],.1);rain(['❤️','💛','🐶'],30)}})(ini);
+}),{threshold:.5}).observe($('.insta'));
+// enquete
+$$('#enquete .opt').forEach(o=>o.onclick=()=>{
+  $$('#enquete .opt').forEach(x=>{x.classList.toggle('sel',x===o);x.querySelector('.fill').style.width=x.dataset.p+'%'});
+  $('#enquete').classList.add('votou');$('#enqTotal').textContent='12.484 votos · obrigada! 💛';beep([660,880]);rain(['💛'],12);
+});
+// comentários
+let igNumCom=12483;
+$('#igComent').onclick=()=>$('#igInput').focus();
+$('#igShare').onclick=()=>{beep([700]);$('#igShare').textContent='✅';setTimeout(()=>$('#igShare').textContent='📤',1200)};
+$('#igSalvar').onclick=()=>{const b=$('#igSalvar');b.textContent=b.textContent==='🏷️'?'🔖':'🏷️';beep([700])};
+function publicar(){const inp=$('#igInput'),t=inp.value.trim();if(!t)return;
+  const d=document.createElement('div');d.className='ig-c';const b=document.createElement('b');b.textContent='você';
+  d.appendChild(b);d.appendChild(document.createTextNode(t));$('#igComents').appendChild(d);inp.value='';
+  igNumCom++;$('#igNumCom').textContent=fmt(igNumCom);beep([880,1046]);rain(['💬','💛'],10)}
+$('#igPublicar').onclick=publicar;$('#igInput').onkeydown=e=>{if(e.key==='Enter')publicar()};
 </script>
 </body>
 </html>
