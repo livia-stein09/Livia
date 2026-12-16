@@ -412,6 +412,24 @@ body.travado{overflow:hidden}
 .corr em{position:absolute;left:50%;bottom:62%;transform:translateX(-50%) rotate(-5deg);font-style:normal;font-size:.78em;white-space:nowrap}
 .carta .assin{text-align:right;margin:0;font-size:1.15em}
 @media(max-width:575px){.carta{padding:3.4rem 1rem 2rem 3.2rem}.carta::before{left:36px}.carta .cant{left:46px}}
+/* ===== NOVO 4: Minha carta (envelope) ===== */
+#minhacarta{background:linear-gradient(180deg,#FFEFC2,var(--cream))!important}
+.env-wrap{max-width:520px;margin:auto;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.env-wrap:hover .envelope{transform:translateY(-6px) rotate(-1deg)}
+.envelope{position:relative;aspect-ratio:3/2;background:#F3D9A4;border-radius:12px;box-shadow:0 18px 40px #5a3a1433;transition:.3s}
+.env-frente{position:absolute;inset:0;background:#EBC883;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:12px;z-index:2}
+.env-aba{position:absolute;top:0;left:0;right:0;height:62%;background:#E0B256;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:12px 12px 0 0;z-index:3;transform-origin:top;transition:transform .7s}
+.env-selo{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:clamp(42px,12vw,64px);height:clamp(42px,12vw,64px);border-radius:50%;background:#B3122E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:clamp(1.1rem,4vw,1.7rem);z-index:4;box-shadow:0 0 0 5px #8a0c16,0 6px 12px #0004;animation:bate 1.3s infinite;transition:opacity .3s}
+.env-para{position:absolute;left:0;right:0;bottom:5%;text-align:center;z-index:4;font-family:'Dancing Script',cursive;font-size:clamp(1.4rem,5vw,2rem);color:#5A3A14;line-height:1.1}
+.env-wrap.abrindo .env-aba{transform:rotateX(180deg)}
+.env-wrap.abrindo .env-selo{opacity:0}
+.minha-carta{display:none;max-width:760px;margin:auto;background:#FFFDF6;border-radius:18px;padding:2.6rem 2rem 2rem;border:3px solid var(--sun);box-shadow:0 0 0 8px #fff,0 0 0 11px var(--gold),0 20px 50px #e8a31755;position:relative}
+.minha-carta.show{display:block;animation:pop .7s}
+.minha-carta .ola{font-family:'Dancing Script',cursive;font-size:clamp(1.8rem,6vw,2.6rem);color:#B3122E;margin-bottom:1rem}
+.minha-carta .texto p{font-size:1.18rem;line-height:1.7;margin-bottom:1rem}
+.minha-carta .vazio{border:3px dashed var(--gold);border-radius:16px;padding:2rem 1rem;text-align:center;opacity:.7;font-weight:600}
+.minha-carta .fim{font-family:'Dancing Script',cursive;font-size:clamp(1.6rem,5vw,2.2rem);text-align:right;color:#B3122E;margin:1.2rem 0 0;line-height:1.2}
+.minha-carta .canto{position:absolute;font-size:1.6rem}
 @media(min-width:1400px){.navbar .nav-link{font-size:.9rem;padding:.4rem .38rem!important;white-space:nowrap}}
 @media(max-width:575px){.abaixo{padding:2rem 1rem 4.5rem 3rem}.abaixo::before{left:32px}.ass-linha .firma{font-size:1.7rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -421,13 +439,14 @@ body.travado{overflow:hidden}
 
 <!-- ===== NOVO 2: ABERTURA (presente para abrir) ===== -->
 <div id="abertura">
- <p class="ab-top">Pai e Mãe, tem um presente para vocês… 🎄</p>
+ <p class="ab-top">Pai e Mãe, tem um pedido para vocês… 🎄</p>
  <div class="gift" id="gift" role="button" tabindex="0" aria-label="Abrir o presente">
   <div class="lid"><div class="bow"><i></i><i></i><b></b></div></div>
   <div class="box"></div>
  </div>
  <p class="ab-hint">👆 Toquem no presente para abrir!</p>
  <div class="ab-msg" id="abMsg">
+  <p>Primeiramente...</p>
   <h1>Feliz Natal,<br>Pai e Mãe! 🎄💛</h1>
   <button class="btn btn-gold btn-lg mt-4" id="entrar">Entrar 🎁</button>
  </div>
@@ -968,6 +987,31 @@ body.travado{overflow:hidden}
     <div class="col-md-4"><div class="motivo"><span class="e">🌟</span><h4>Por cada oportunidade</h4></div></div>
    </div>
    <p class="fs-4 fw-semibold mt-4 mb-0">Com amor, Livia 💛</p>
+  </div>
+ </div>
+</section>
+
+<!-- ===== NOVO 4: MINHA CARTA PARA OS PAIS ===== -->
+<section id="minhacarta">
+ <div class="container">
+  <h2 class="t fade">Uma carta minha para vocês 💌</h2>
+  <p class="sub">Toquem no envelope para abrir</p>
+  <div class="env-wrap fade" id="envelope" role="button" tabindex="0" aria-label="Abrir a carta">
+   <div class="envelope">
+    <div class="env-frente"></div><div class="env-aba"></div>
+    <div class="env-selo">💛</div>
+    <div class="env-para">Para: Pai e Mãe<br><small style="font-size:.7em">De: Lívia</small></div>
+   </div>
+  </div>
+  <div class="minha-carta" id="minhaCarta">
+   <span class="canto" style="top:10px;left:14px">🐾</span><span class="canto" style="top:10px;right:14px">🐾</span>
+   <div class="ola">Querido Pai e querida Mãe,</div>
+   <div class="texto" id="minhaCartaTexto">
+    <!-- ✏️ A CARTA DA LÍVIA ENTRA AQUI (um <p> para cada parágrafo) -->
+    <div class="vazio">✏️ Aqui vai entrar a minha carta…</div>
+   </div>
+   <p class="fim">Com todo o meu amor,<br>Lívia 💛</p>
+   <div class="text-center mt-4"><button class="btn btn-light rounded-pill fw-semibold" id="fecharCarta">Guardar a carta ✉️</button></div>
   </div>
  </div>
 </section>
@@ -1728,6 +1772,13 @@ function publicar(){const inp=$('#igInput'),t=inp.value.trim();if(!t)return;
   d.appendChild(b);d.appendChild(document.createTextNode(t));$('#igComents').appendChild(d);inp.value='';
   igNumCom++;$('#igNumCom').textContent=fmt(igNumCom);beep([880,1046]);rain(['💬','💛'],10)}
 $('#igPublicar').onclick=publicar;$('#igInput').onkeydown=e=>{if(e.key==='Enter')publicar()};
+
+/* ===== NOVO 4: Minha carta (envelope que abre) ===== */
+function abrirCarta(){const e=$('#envelope');if(e.classList.contains('abrindo'))return;e.classList.add('abrindo');beep([523,659,784],.12);
+  setTimeout(()=>{e.style.display='none';$('#minhaCarta').classList.add('show');rain(['💌','💛','🐾'],30)},800)}
+$('#envelope').onclick=abrirCarta;$('#envelope').onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();abrirCarta()}};
+$('#fecharCarta').onclick=()=>{$('#minhaCarta').classList.remove('show');const e=$('#envelope');e.style.display='';e.classList.remove('abrindo');beep([440]);
+  $('#minhacarta').scrollIntoView({behavior:'smooth'})};
 </script>
 </body>
 </html>
